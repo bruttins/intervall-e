@@ -1,0 +1,162 @@
+/*
+ * styles.css — Watch UI styles for Fitbit Intervall-e.
+ *
+ * Targets Fitbit OS 4.x / 5.x CSS subset:
+ *   - No flexbox, grid, or CSS custom properties
+ *   - SVG fill/stroke properties supported
+ *   - font-family values: System-Regular, System-Bold, System-Light
+ *   - opacity is supported on <rect> and <g> elements
+ *   - text-anchor: start | middle | end
+ */
+
+/* ── List Screen ──────────────────────────────────────────────────────── */
+
+/* App title */
+.title-text {
+  font-family: System-Bold;
+  font-size: 22;
+  fill: #FFFFFF;
+  text-anchor: middle;
+  letter-spacing: 2;
+}
+
+/* Informational / secondary text */
+.secondary-text {
+  font-family: System-Regular;
+  font-size: 18;
+  fill: #9CA3AF;
+  text-anchor: middle;
+}
+
+/* Small hint or instruction text */
+.hint-text {
+  font-family: System-Regular;
+  font-size: 13;
+  fill: #4B5563;
+  text-anchor: middle;
+}
+
+/* ── Tile Row ─────────────────────────────────────────────────────────── */
+
+/* Card background rect inside each tile */
+.tile-bg {
+  fill: #1E293B;
+}
+
+/* Timer title inside the tile */
+.tile-name-text {
+  font-family: System-Regular;
+  font-size: 17;
+  fill: #F1F5F9;
+}
+
+/* Pill background for the mode badge */
+.tile-badge-bg {
+  fill: #334155;
+}
+
+/* Mode badge text (e.g. "A · 4×") */
+.tile-badge-text {
+  font-family: System-Regular;
+  font-size: 12;
+  fill: #94A3B8;
+  text-anchor: middle;
+}
+
+/* Transparent tap-target overlay — no visual effect */
+.tile-press-overlay {
+  fill: transparent;
+}
+
+/* ── Running / Paused Screens ─────────────────────────────────────────── */
+
+/* Phase name (e.g. "Work") near the top */
+.phase-label-text {
+  font-family: System-Bold;
+  font-size: 28;
+  fill: rgba(0, 0, 0, 0.70);
+  text-anchor: middle;
+}
+
+/* Large MM:SS countdown in the centre */
+.countdown-text {
+  font-family: System-Bold;
+  font-size: 58;
+  fill: #FFFFFF;
+  text-anchor: middle;
+}
+
+/* Small "N / total" round indicator below countdown */
+.round-text {
+  font-family: System-Regular;
+  font-size: 18;
+  fill: rgba(255, 255, 255, 0.80);
+  text-anchor: middle;
+}
+
+/* ── Control Buttons ──────────────────────────────────────────────────── */
+
+/* Neutral dark button background (Pause, Skip) */
+.btn-neutral {
+  fill: rgba(0, 0, 0, 0.40);
+}
+
+/* Danger button background (Stop) */
+.btn-danger {
+  fill: #7F1D1D;
+}
+
+/* Success button background (Resume) */
+.btn-success {
+  fill: #14532D;
+}
+
+/* Icon character on a button */
+.btn-label {
+  font-family: System-Regular;
+  font-size: 22;
+  fill: #FFFFFF;
+  text-anchor: middle;
+}
+
+/* Small word label beneath the icon */
+.btn-sublabel {
+  font-family: System-Regular;
+  font-size: 11;
+  fill: rgba(255, 255, 255, 0.70);
+  text-anchor: middle;
+}
+
+/* ── Paused Screen ────────────────────────────────────────────────────── */
+
+/* Background pill for the PAUSED badge */
+.badge-bg {
+  fill: rgba(0, 0, 0, 0.60);
+}
+
+/* PAUSED label text */
+.badge-text {
+  font-family: System-Bold;
+  font-size: 15;
+  fill: #F8FAFC;
+  text-anchor: middle;
+  letter-spacing: 3;
+}
+
+/* ── Session Complete Screen ──────────────────────────────────────────── */
+
+/* Large checkmark inside the circle */
+.checkmark-text {
+  font-family: System-Bold;
+  font-size: 36;
+  fill: #FFFFFF;
+  text-anchor: middle;
+}
+
+/* "Session" / "Complete!" headline lines */
+.complete-title {
+  font-family: System-Bold;
+  font-size: 30;
+  fill: #ECFDF5;
+  text-anchor: middle;
+}

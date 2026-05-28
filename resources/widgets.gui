@@ -1,0 +1,71 @@
+<!--
+  widgets.gui — Widget pool configuration for Fitbit Intervall-e.
+
+  Defines the tile-list widget and the per-row tile template used on the
+  Timer List screen. The Fitbit SDK uses virtual scrolling: only the visible
+  tiles are rendered; the JS delegate (screens.js) populates each tile's
+  elements when it scrolls into view.
+
+  Element IDs inside #timer-tile must match those referenced in
+  screens.js::_setupListDelegate() (tile.getElementById(...)):
+    #tile-timer-name  — timer title text
+    #tile-timer-mode  — mode/repeat badge
+    #tile-color-dot   — first-phase colour indicator circle
+-->
+<svg>
+  <defs>
+
+    <!-- ─── Tile List Widget ──────────────────────────────────────────────
+         Uses the built-in Fitbit tile-list for virtualised scrolling.
+         Each tile is 60 px tall, giving ~4 visible rows on a 300 px display.
+    ──────────────────────────────────────────────────────────────────── -->
+    <symbol id="timer-tile-list"
+            href="fitbit://widgets/tile-list"
+            system-name="com.fitbit.widget.TileList">
+      <use id="tile"
+           href="#timer-tile"
+           x="0" y="0"
+           width="300" height="60" />
+    </symbol>
+
+    <!-- ─── Timer Row Tile Template ──────────────────────────────────────
+         Visual structure for one timer entry in the list.
+         The delegate in screens.js fills in the text and colour values.
+    ──────────────────────────────────────────────────────────────────── -->
+    <symbol id="timer-tile" focusable="true" pointer-events="all">
+
+      <!-- Card background -->
+      <rect class="tile-bg"
+            x="8" y="5"
+            width="284" height="50"
+            rx="10" />
+
+      <!-- Phase colour indicator dot -->
+      <circle id="tile-color-dot"
+              cx="28" cy="30"
+              r="6"
+              fill="#FF6B6B" />
+
+      <!-- Timer title (truncated by the display width) -->
+      <text id="tile-timer-name"
+            class="tile-name-text"
+            x="42" y="35">Timer</text>
+
+      <!-- Mode / repeat badge — right-aligned -->
+      <rect class="tile-badge-bg"
+            x="216" y="16"
+            width="66" height="26"
+            rx="6" />
+      <text id="tile-timer-mode"
+            class="tile-badge-text"
+            x="249" y="33">A · 4×</text>
+
+      <!-- Transparent press-state overlay for touch feedback -->
+      <rect class="tile-press-overlay"
+            x="0" y="0"
+            width="300" height="60" />
+
+    </symbol>
+
+  </defs>
+</svg>

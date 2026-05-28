@@ -1,0 +1,185 @@
+<!--
+  index.gui — Main SVG layout for Fitbit Intervall-e.
+  Target:  Versa 2 (300 × 300 px) — primary.
+           Versa 3 (336 × 336 px) — percentage sizing handles both.
+
+  Four screen groups, each toggled via style.display by screens.js:
+    #screen-list     — scrollable timer selection list
+    #screen-running  — active countdown with phase colour + controls
+    #screen-paused   — frozen countdown with PAUSED badge + Resume
+    #screen-complete — session complete confirmation
+
+  All element IDs here must match those referenced in screens.js.
+  Button IDs must match those wired in app/index.js::setupControlButtons().
+-->
+<svg>
+  <defs>
+    <link rel="stylesheet" href="styles.css" />
+  </defs>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!--  SCREEN 1 — TIMER LIST                                             -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <g id="screen-list" display="inline">
+
+    <!-- App background -->
+    <rect fill="#0A0A1A" width="100%" height="100%" />
+
+    <!-- App title header -->
+    <text class="title-text" x="50%" y="38">intervall‑e</text>
+
+    <!-- Thin separator line below header -->
+    <rect fill="#1F2937" x="16" y="48" width="268" height="1" />
+
+    <!-- Tile list — configured and populated by screens.js::_setupListDelegate() -->
+    <use id="timer-list-widget"
+         href="#timer-tile-list"
+         x="0" y="52"
+         width="300" height="220">
+      <var id="length" value="0" />
+    </use>
+
+    <!-- Empty-state message — shown by screens.js when timer list is empty -->
+    <g id="list-empty-message" display="none">
+      <text class="secondary-text" x="50%" y="148">No timers synced.</text>
+      <text class="hint-text"      x="50%" y="172">Open the Fitbit app</text>
+      <text class="hint-text"      x="50%" y="192">to create timers.</text>
+    </g>
+
+    <!-- Subtle footer hint -->
+    <text class="hint-text" x="50%" y="288">Tap a timer to start</text>
+
+  </g>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!--  SCREEN 2 — RUNNING                                                -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <g id="screen-running" display="none">
+
+    <!-- Full-screen phase colour background — fill updated by screens.js (FR-10) -->
+    <rect id="running-bg" fill="#FF6B6B" width="100%" height="100%" />
+
+    <!-- Soft dark overlay at the top for text legibility -->
+    <rect fill="#000000" opacity="0.18" x="0" y="0" width="100%" height="90" />
+
+    <!-- Phase label (top centre) -->
+    <text id="running-phase-label"
+          class="phase-label-text"
+          x="50%" y="62">Work</text>
+
+    <!-- Countdown (large, centre) -->
+    <text id="running-countdown"
+          class="countdown-text"
+          x="50%" y="158">30:00</text>
+
+    <!-- Round / phase indicator (below countdown) -->
+    <text id="running-round-indicator"
+          class="round-text"
+          x="50%" y="198">1 / 4</text>
+
+    <!-- ── Control row ────────────────────────────────────────────────── -->
+    <!-- Each button is a <g> so the whole area (rect + text) is tappable -->
+
+    <!-- Pause -->
+    <g id="btn-pause">
+      <rect class="btn-neutral" x="8"   y="228" width="88" height="58" rx="10" />
+      <text class="btn-label"   x="52"  y="263">⏸</text>
+      <text class="btn-sublabel" x="52" y="278">Pause</text>
+    </g>
+
+    <!-- Skip -->
+    <g id="btn-skip-running">
+      <rect class="btn-neutral" x="106" y="228" width="88" height="58" rx="10" />
+      <text class="btn-label"   x="150" y="263">⏭</text>
+      <text class="btn-sublabel" x="150" y="278">Skip</text>
+    </g>
+
+    <!-- Stop -->
+    <g id="btn-stop-running">
+      <rect class="btn-danger"  x="204" y="228" width="88" height="58" rx="10" />
+      <text class="btn-label"   x="248" y="263">■</text>
+      <text class="btn-sublabel" x="248" y="278">Stop</text>
+    </g>
+
+  </g>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!--  SCREEN 3 — PAUSED                                                 -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <g id="screen-paused" display="none">
+
+    <!-- Phase colour background (same hue, dimmed) -->
+    <rect id="paused-bg" fill="#FF6B6B" width="100%" height="100%" />
+
+    <!-- Dark overlay to signal paused state -->
+    <rect fill="#000000" opacity="0.50" width="100%" height="100%" />
+
+    <!-- PAUSED badge -->
+    <rect class="badge-bg"   x="80"  y="14" width="140" height="32" rx="8" />
+    <text class="badge-text" x="150" y="36">PAUSED</text>
+
+    <!-- Phase label -->
+    <text id="paused-phase-label"
+          class="phase-label-text"
+          x="50%" y="90">Work</text>
+
+    <!-- Frozen countdown -->
+    <text id="paused-countdown"
+          class="countdown-text"
+          x="50%" y="168">30:00</text>
+
+    <!-- Round indicator -->
+    <text id="paused-round-indicator"
+          class="round-text"
+          x="50%" y="204">1 / 4</text>
+
+    <!-- ── Control row ────────────────────────────────────────────────── -->
+
+    <!-- Resume (replaces Pause) -->
+    <g id="btn-resume">
+      <rect class="btn-success"  x="8"   y="228" width="88" height="58" rx="10" />
+      <text class="btn-label"    x="52"  y="263">▶</text>
+      <text class="btn-sublabel" x="52"  y="278">Resume</text>
+    </g>
+
+    <!-- Skip -->
+    <g id="btn-skip-paused">
+      <rect class="btn-neutral"  x="106" y="228" width="88" height="58" rx="10" />
+      <text class="btn-label"    x="150" y="263">⏭</text>
+      <text class="btn-sublabel" x="150" y="278">Skip</text>
+    </g>
+
+    <!-- Stop -->
+    <g id="btn-stop-paused">
+      <rect class="btn-danger"   x="204" y="228" width="88" height="58" rx="10" />
+      <text class="btn-label"    x="248" y="263">■</text>
+      <text class="btn-sublabel" x="248" y="278">Stop</text>
+    </g>
+
+  </g>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!--  SCREEN 4 — SESSION COMPLETE                                       -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <g id="screen-complete" display="none">
+
+    <!-- Deep-green celebration background -->
+    <rect fill="#022C22" width="100%" height="100%" />
+
+    <!-- Glowing accent circle behind the checkmark -->
+    <circle cx="150" cy="108" r="48" fill="#065F46" />
+    <circle cx="150" cy="108" r="38" fill="#10B981" />
+
+    <!-- Checkmark character -->
+    <text class="checkmark-text" x="150" y="122">✓</text>
+
+    <!-- Headline -->
+    <text class="complete-title" x="50%" y="178">Session</text>
+    <text class="complete-title" x="50%" y="210">Complete!</text>
+
+    <!-- Auto-return hint -->
+    <text class="hint-text" x="50%" y="248">Tap to return to list</text>
+
+  </g>
+
+</svg>
